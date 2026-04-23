@@ -15,6 +15,11 @@ def get_operation(operator):
     display.insert(i, operator)
     i+= length
 
+def clear_all():
+    display.delete(0,END)
+    global i
+    i = 0
+
 root.geometry("400x400")
 root.config(bg="grey")
 
@@ -44,5 +49,9 @@ for x in range(len(operations)):
 
     button.grid(row = row+2, column = col+3)
 
+AC = Button(root, text="AC", width=2, height=2, command=clear_all)
+AC.grid(row=5, column=0)
 
+eql = Button(root, text="=", width=2, height=2)
+eql.grid(row=5, column=2)
 root.mainloop()
