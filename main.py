@@ -11,7 +11,10 @@ def get_number(num):
 
 def get_operation(operator):
     global i
-    
+    length = len (operator)
+    display.insert(i, operator)
+    i+= length
+
 root.geometry("400x400")
 root.config(bg="grey")
 
@@ -33,7 +36,7 @@ operations = ["+", "-", "*", "/", "*3.14", "%", "(", ")", "**", "**2"]
 
 
 for x in range(len(operations)):
-    button = Button(root, text = operations[x], width=2, height=2)
+    button = Button(root, text = operations[x], width=2, height=2, command = lambda txt=operations[x]: get_operation(txt))
 
     cols = 3
     row = x // cols
