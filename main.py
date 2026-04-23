@@ -5,9 +5,13 @@ root = Tk()
 i = 0
 def get_number(num):
     global i
+    
     display.insert(i, num)
+    i+=1
 
-
+def get_operation(operator):
+    global i
+    
 root.geometry("400x400")
 root.config(bg="grey")
 
@@ -17,12 +21,12 @@ display.grid(row=1, columnspan=6)
 count = 1
 for x in range(3):
     for y in range(3):
-        button = Button(root, text = count, width=2, height=2)
+        button = Button(root, text = count, width=2, height=2, command = lambda c=count: get_number(c))                       
         count +=1
 
         button.grid(row=2+x, column=y)
 
-button = Button(root, text="0",)
+button = Button(root, text="0",command = lambda : get_number(0))
 button.grid(row=5, column=1)
 
 operations = ["+", "-", "*", "/", "*3.14", "%", "(", ")", "**", "**2"]
