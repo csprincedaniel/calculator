@@ -1,0 +1,41 @@
+from tkinter import *
+
+root = Tk()
+
+i = 0
+def get_number(num):
+    global i
+    display.insert(i, num)
+
+
+root.geometry("400x400")
+root.config(bg="grey")
+
+display = Entry(root)
+display.grid(row=1, columnspan=6)
+
+count = 1
+for x in range(3):
+    for y in range(3):
+        button = Button(root, text = count, width=2, height=2)
+        count +=1
+
+        button.grid(row=2+x, column=y)
+
+button = Button(root, text="0",)
+button.grid(row=5, column=1)
+
+operations = ["+", "-", "*", "/", "*3.14", "%", "(", ")", "**", "**2"]
+
+
+for x in range(len(operations)):
+    button = Button(root, text = operations[x], width=2, height=2)
+
+    cols = 3
+    row = x // cols
+    col = x % cols
+
+    button.grid(row = row+2, column = col+3)
+
+
+root.mainloop()
