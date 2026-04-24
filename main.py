@@ -1,24 +1,29 @@
 from tkinter import *
+import ast
 
 root = Tk()
 
-i = 0
 def get_number(num):
-    global i
     
-    display.insert(i, num)
-    i+=1
+    display.insert(END, num)
 
 def get_operation(operator):
-    global i
-    length = len (operator)
-    display.insert(i, operator)
-    i+= length
+    display.insert(END, operator)
 
 def clear_all():
     display.delete(0,END)
-    global i
-    i = 0
+
+
+def calculate():
+    formula = display.get()
+    try:
+        node = ast.parse(formula, mode="eval")
+        result = eval(compile(node, '<string>', 'eval'))
+        clear_all()
+        display.insert(0, result)
+    except Exception:
+        clear_all()
+        display.insert(0, "Error")
 
 root.geometry("400x400")
 root.config(bg="grey")
@@ -34,7 +39,7 @@ for x in range(3):
 
         button.grid(row=2+x, column=y)
 
-button = Button(root, text="0",command = lambda : get_number(0))
+button = Button(root, text="0",width=2, height=2, command = lambda : get_number(0))
 button.grid(row=5, column=1)
 
 operations = ["+", "-", "*", "/", "*3.14", "%", "(", ")", "**", "**2"]
@@ -52,6 +57,6 @@ for x in range(len(operations)):
 AC = Button(root, text="AC", width=2, height=2, command=clear_all)
 AC.grid(row=5, column=0)
 
-eql = Button(root, text="=", width=2, height=2)
+eql = Button(root, text="=", width=2, height=2, command = calculate)
 eql.grid(row=5, column=2)
 root.mainloop()
