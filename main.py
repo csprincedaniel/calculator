@@ -25,6 +25,18 @@ def calculate():
         clear_all()
         display.insert(0, "Error")
 
+def delete():
+    curr = display.get()
+    length = len(curr)
+    if length:
+        newstring = curr[:-1]
+        clear_all() #aka, display.delete(0, END)
+        display.insert(0, newstring)
+    else:
+        print("didn't run")
+        clear_all()
+        display.insert(0, "")
+
 root.geometry("400x400")
 root.config(bg="grey")
 
@@ -59,4 +71,8 @@ AC.grid(row=5, column=0)
 
 eql = Button(root, text="=", width=2, height=2, command = calculate)
 eql.grid(row=5, column=2)
+
+dele = Button(root, text="del", width=2, height=2, command = delete)
+dele.grid(row=5, column=4)
+
 root.mainloop()
